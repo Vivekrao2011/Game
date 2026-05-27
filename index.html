@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Shooter Prototype</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 3D Canvas will be injected here by Three.js -->
+        <canvas id="game-canvas"></canvas>
+    </div>
+
+    <!-- UI Overlay -->
+    <div id="ui-layer">
+        
+        <!-- Main Lobby -->
+        <div id="lobby-screen" class="screen active">
+            <div class="header">
+                <div class="player-info">
+                    <div class="avatar"></div>
+                    <div class="details">
+                        <h2>GUEST_7734</h2>
+                        <div class="level-bar">
+                            <div class="fill" style="width: 45%;"></div>
+                        </div>
+                        <span>Level 12</span>
+                    </div>
+                </div>
+                <div class="currency">
+                    <div class="coins">🪙 1,240</div>
+                    <div class="gems">💎 450</div>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="left-panel">
+                    <button class="menu-btn"><span class="icon">👕</span> Loadout</button>
+                    <button class="menu-btn"><span class="icon">🏆</span> Leaderboard</button>
+                    <button class="menu-btn"><span class="icon">⚙️</span> Settings</button>
+                </div>
+
+                <div class="right-panel">
+                    <div class="matchmaking-card">
+                        <h3>BATTLE ROYALE</h3>
+                        <p>Ranked Mode - Squads</p>
+                        <button id="start-btn" class="primary-btn">START</button>
+                        <div id="matchmaking-status" class="hidden">Searching for match... <span>00:14</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>Antigravity Engine Prototype v0.1</p>
+            </div>
+        </div>
+
+        <!-- In-Game HUD -->
+        <div id="hud-screen" class="screen hidden">
+            <div class="crosshair"></div>
+            <div class="health-bar-container">
+                <div class="health-bar">
+                    <div class="health-fill" id="health-fill"></div>
+                </div>
+                <span class="hp-text">100 / 100</span>
+            </div>
+            <div class="ammo-container">
+                <span class="ammo-count">30</span>
+                <span class="ammo-reserve">/ 120</span>
+            </div>
+            <div class="kill-feed" id="kill-feed">
+                <!-- Kill messages will appear here -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Three.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
